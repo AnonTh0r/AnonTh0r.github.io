@@ -356,24 +356,24 @@
 
     try {
       const encoded = encodeURIComponent(query);
-      const [albumRes, songRes] = await Promise.all([
-        fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=album&limit=6`),
-        fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&limit=6`)
+      const [albumRes, songRes, mbRes] = await Promise.all([
+        fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=album&limit=6`).catch(() => null),
+        fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&limit=6`).catch(() => null),
+        fetch(`https://musicbrainz.org/ws/2/release-group/?query=${encoded}&fmt=json&limit=8`).catch(() => null)
       ]);
-      if (!albumRes.ok && !songRes.ok) throw new Error(`搜索请求失败 (${albumRes.status})`);
-      const [albumData, songData] = await Promise.all([
-        albumRes.ok ? albumRes.json() : { results: [] },
-        songRes.ok ? songRes.json() : { results: [] }
+      const [albumData, songData, mbData] = await Promise.all([
+        albumRes && albumRes.ok ? albumRes.json() : { results: [] },
+        songRes && songRes.ok ? songRes.json() : { results: [] },
+        mbRes && mbRes.ok ? mbRes.json() : { 'release-groups': [] }
       ]);
-      const merged = [...(albumData.results || []), ...(songData.results || [])];
       const seen = new Set();
       const items = [];
 
-      merged.forEach((item) => {
+      [...(albumData.results || []), ...(songData.results || [])].forEach((item) => {
         const album = item.collectionName || item.trackName;
         const art = item.artworkUrl100;
         if (!album || !art) return;
-        const key = `${item.collectionId || album}-${item.artistName || ''}`;
+        const key = `${album.toLowerCase()}-${(item.artistName || '').toLowerCase()}`;
         if (seen.has(key)) return;
         seen.add(key);
         items.push({
@@ -381,7 +381,25 @@
           artist: item.artistName || '',
           year: item.releaseDate ? item.releaseDate.slice(0, 4) : '',
           genre: item.primaryGenreName ? item.primaryGenreName.toUpperCase() : '',
-          cover: art.replace(/100x100bb\.(jpg|png)$/i, '600x600bb.$1')
+          cover: art.replace(/100x100bb\.(jpg|png)$/i, '600x600bb.$1'),
+          source: 'iTunes'
+        });
+      });
+
+      (mbData['release-groups'] || []).forEach((rg) => {
+        const album = rg.title;
+        if (!album || !rg.id) return;
+        const artistCredit = (rg['artist-credit'] || []).map((a) => a.name).join(' / ');
+        const key = `${album.toLowerCase()}-${artistCredit.toLowerCase()}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        items.push({
+          album,
+          artist: artistCredit,
+          year: rg['first-release-date'] ? rg['first-release-date'].slice(0, 4) : '',
+          genre: (rg['primary-type'] || 'ALBUM').toUpperCase(),
+          cover: `https://coverartarchive.org/release-group/${rg.id}/front-500`,
+          source: 'MusicBrainz'
         });
       });
 
@@ -392,16 +410,19 @@
       }
 
       const frag = document.createDocumentFragment();
-      items.slice(0, 8).forEach((item) => {
+      items.slice(0, 12).forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cover-result-btn';
-        btn.title = `${item.album} - ${item.artist}`;
+        btn.title = `${item.album} - ${item.artist} (${item.source})`;
 
         const img = document.createElement('img');
         img.src = item.cover;
         img.alt = item.album;
         img.loading = 'lazy';
+        img.addEventListener('error', () => {
+          btn.remove();
+        });
 
         const titleEl = document.createElement('span');
         titleEl.className = 'cover-result-title';
@@ -422,14 +443,14 @@
           if (!$('revYear').value.trim() && item.year) $('revYear').value = item.year;
           if (!$('revGenre').value.trim() && item.genre) $('revGenre').value = item.genre;
           updatePreview();
-          setStatus(`已选用封面：${item.album}（${item.artist}）`);
+          setStatus(`已选用封面：${item.album}（${item.artist} · ${item.source}）`);
         });
 
         frag.appendChild(btn);
       });
 
       box.replaceChildren(frag);
-      setStatus(`找到 ${items.slice(0, 8).length} 个匹配结果，点击即可选用封面。`);
+      setStatus(`已检索 iTunes + MusicBrainz，点击下方结果即可选用封面。`);
     } catch (err) {
       box.textContent = '';
       box.hidden = true;
