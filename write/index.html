@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写作台 · 枫叶苑</title>
+<meta name="description" content="lemu3l 的个人网站。记录日常文字、十六维乐评与词汇练习。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5ee">
+<link rel="canonical" href="https://lemu3l.top/write/">
+<meta property="og:title" content="写作台 · 枫叶苑">
+<meta property="og:url" content="https://lemu3l.top/write/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/images/maple.svg" type="image/svg+xml">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/blog.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="site-shell">
+<header class="site-header">
+  <a class="brand" href="/" aria-label="枫叶苑首页">
+    <span class="brand-icon"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 7 47 25 60 18 56 34 73 35 57 48 61 60 43 56 40 73 37 56 19 60 23 48 7 35 24 34 20 18 33 25Z" fill="currentColor"/><path d="M40 28V65M40 46 27 37M40 46 53 37" stroke="var(--paper)" stroke-width="1.5"/></svg></span>
+    <span class="brand-text">枫叶苑<small>LEMU3L’S JOURNAL</small></span>
+  </a>
+  <div class="header-actions">
+    <nav class="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/reviews/">乐评</a><a href="/archives/">归档</a><a href="/vocab/">背单词</a><a href="/about/">关于</a></nav>
+    <button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式" hidden>
+      <span class="sun" aria-hidden="true">☀</span>
+      <span class="moon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+<main id="main"><section class="studio-shell">
+  <div class="studio-header">
+    <div>
+      <h1>写作台</h1>
+    </div>
+    <div class="studio-tabs">
+      <button id="tabPost" class="studio-btn is-active" type="button">写博客</button>
+      <button id="tabReview" class="studio-btn" type="button">写乐评（16维）</button>
+    </div>
+  </div>
+
+  <details id="ghSettings" class="studio-panel" style="margin-bottom:24px;">
+    <summary style="cursor:pointer;font-size:14px;font-weight:500;">GitHub 直连发布设置（Fine-grained PAT，仅保存在本机浏览器）</summary>
+    <div class="studio-row" style="margin-top:16px;">
+      <div class="studio-field">
+        <label for="ghToken">GitHub Personal Access Token (需 Contents: Read &amp; Write 权限)</label>
+        <input id="ghToken" type="password" placeholder="github_pat_...">
+      </div>
+      <div class="studio-field">
+        <label for="ghBranch">目标分支</label>
+        <input id="ghBranch" type="text" value="master">
+      </div>
+    </div>
+    <div class="studio-field" style="margin-bottom:0;">
+      <label for="loadExisting">载入已有文章或乐评进行修改</label>
+      <select id="loadExisting"><option value="">新建内容...</option></select>
+    </div>
+  </details>
+
+  <div class="studio-grid">
+    <div class="studio-panel">
+      <div id="postForm">
+        <div class="studio-field">
+          <label for="postTitle">文章标题</label>
+          <input id="postTitle" type="text" placeholder="例如：冬夜听歌记录">
+        </div>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="postSlug">URL 别名 (slug)</label>
+            <input id="postSlug" type="text" placeholder="留空则自动生成">
+          </div>
+          <div class="studio-field">
+            <label for="postDate">发布日期</label>
+            <input id="postDate" type="date">
+          </div>
+        </div>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="postTag">分类 / 标签</label>
+            <input id="postTag" type="text" value="随笔">
+          </div>
+          <div class="studio-field">
+            <label for="postExcerpt">一句话摘要</label>
+            <input id="postExcerpt" type="text" placeholder="显示在首页与归档列表下方">
+          </div>
+        </div>
+        <div class="studio-field">
+          <label for="postBody">正文（支持 Markdown：# 标题、&gt; 引用、**加粗**、*斜体*、`代码`、列表）</label>
+          <textarea id="postBody" placeholder="从这里开始写..."></textarea>
+        </div>
+      </div>
+
+      <div id="reviewForm" hidden>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="revTitle">专辑名称</label>
+            <input id="revTitle" type="text" placeholder="例如：安和桥北">
+          </div>
+          <div class="studio-field">
+            <label for="revArtist">音乐人</label>
+            <input id="revArtist" type="text" placeholder="例如：宋冬野">
+          </div>
+        </div>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="revYear">发行年份</label>
+            <input id="revYear" type="text" placeholder="2013">
+          </div>
+          <div class="studio-field">
+            <label for="revGenre">流派标签</label>
+            <input id="revGenre" type="text" placeholder="FOLK 12">
+          </div>
+        </div>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="revNo">刊号</label>
+            <input id="revNo" type="text" value="NO. 11">
+          </div>
+          <div class="studio-field">
+            <label for="revSlug">URL 别名 (slug)</label>
+            <input id="revSlug" type="text" placeholder="anheqiao-north">
+          </div>
+        </div>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="revDate">写评日期</label>
+            <input id="revDate" type="date">
+          </div>
+          <div class="studio-field">
+            <label for="revCover">封面图片路径或 URL</label>
+            <input id="revCover" type="text" value="/images/reviews/anheqiao-north.svg">
+          </div>
+        </div>
+        <div class="studio-field">
+          <label for="coverFile">或直接上传专辑封面到仓库（需填写上方 PAT）</label>
+          <input id="coverFile" type="file" accept="image/*">
+        </div>
+        <div class="studio-field">
+          <label>十六维听感评分</label>
+          <div id="dimensionsGrid" class="dimensions-grid"></div>
+        </div>
+        <div class="studio-field">
+          <label for="revNoteLabel">评分说明</label>
+          <input id="revNoteLabel" type="text" value="评分说明 / 十六维个人听感记录">
+        </div>
+        <div class="studio-row">
+          <div class="studio-field">
+            <label for="revKicker">栏目眉题</label>
+            <input id="revKicker" type="text" value="A LISTENING NOTE">
+          </div>
+          <div class="studio-field">
+            <label for="revArticleTitle">乐评正文标题</label>
+            <input id="revArticleTitle" type="text" placeholder="例如：回家的路，从一扇车窗经过">
+          </div>
+        </div>
+        <div class="studio-field">
+          <label for="revExcerpt">专栏列表摘要</label>
+          <input id="revExcerpt" type="text" placeholder="显示在乐评目录页">
+        </div>
+        <div class="studio-field">
+          <label for="revBody">乐评正文（Markdown）</label>
+          <textarea id="revBody" placeholder="写下你对这张专辑的听感..."></textarea>
+        </div>
+      </div>
+
+      <div class="studio-actions">
+        <button id="publishBtn" class="studio-btn accent" type="button">发布到 GitHub</button>
+        <button id="downloadBtn" class="studio-btn" type="button">下载 .md 文件</button>
+      </div>
+      <p id="studioStatus" class="studio-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="studio-panel">
+      <p class="page-head-kicker" style="margin-bottom:14px;">LIVE PREVIEW</p>
+      <div id="studioPreview"></div>
+    </div>
+  </div>
+</section></main>
+<footer class="site-footer">
+  <span>枫叶苑 © 2025–2026 lemu3l · 写字、听歌、背单词</span>
+  <div class="footer-links">
+    <a href="/reviews/">乐评专栏</a>
+    <a href="/vocab/">词汇角</a>
+    <a href="/write/">写作台</a>
+  </div>
+</footer>
+</div>
+<script src="/js/blog.js" defer></script>
+<script src="/js/radar.js" defer></script><script src="/js/markdown.js" defer></script><script src="/js/write.js" defer></script>
+</body>
+</html>

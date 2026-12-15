@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#8b1e1b"/>
+  <rect x="14" y="14" width="372" height="372" fill="none" stroke="#b94842" stroke-width="1.5" opacity="0.5"/>
+  <ellipse cx="200" cy="148" rx="92" ry="62" fill="#e9e2d2" stroke="#c9bfa8" stroke-width="3"/>
+  <ellipse cx="200" cy="148" rx="84" ry="54" fill="#5e6b63" opacity="0.85"/>
+  <circle cx="192" cy="134" r="18" fill="#d8c3a5"/>
+  <path d="M150 192c12-26 88-26 100 0" fill="#3a4540"/>
+  <text x="200" y="290" text-anchor="middle" fill="#f3ead8" font-family="Songti SC, serif" font-size="24" letter-spacing="6">安和桥北</text>
+  <text x="200" y="324" text-anchor="middle" fill="#e0c9b4" font-family="Georgia, serif" font-size="13" letter-spacing="3">SONG DONGYE · 2013</text>
+</svg>

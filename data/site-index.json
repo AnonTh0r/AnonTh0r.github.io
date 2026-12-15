@@ -1,0 +1,52 @@
+{
+  "posts": [
+    {
+      "slug": "hello-world",
+      "title": "Hello World",
+      "date": "2025-12-11",
+      "tag": "起点",
+      "excerpt": "博客的第一篇文章。从一句 Hello World 开始，翻开这个小小空间的第一页。",
+      "url": "/2025/12/11/hello-world/",
+      "html_body": "<p>Welcome to <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/\">Hexo</a>! This is your very first post. Check <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/docs/\">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/docs/troubleshooting.html\">troubleshooting</a> or you can ask me on <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/hexojs/hexo/issues\">GitHub</a>.</p>\n<h2 id=\"Quick-Start\"><a href=\"#Quick-Start\" class=\"headerlink\" title=\"Quick Start\"></a>Quick Start</h2><h3 id=\"Create-a-new-post\"><a href=\"#Create-a-new-post\" class=\"headerlink\" title=\"Create a new post\"></a>Create a new post</h3><figure class=\"highlight bash\"><table><tr><td class=\"gutter\"><pre><span class=\"line\">1</span><br></pre></td><td class=\"code\"><pre><span class=\"line\">$ hexo new <span class=\"string\">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>\n\n<p>More info: <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/docs/writing.html\">Writing</a></p>\n<h3 id=\"Run-server\"><a href=\"#Run-server\" class=\"headerlink\" title=\"Run server\"></a>Run server</h3><figure class=\"highlight bash\"><table><tr><td class=\"gutter\"><pre><span class=\"line\">1</span><br></pre></td><td class=\"code\"><pre><span class=\"line\">$ hexo server</span><br></pre></td></tr></table></figure>\n\n<p>More info: <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/docs/server.html\">Server</a></p>\n<h3 id=\"Generate-static-files\"><a href=\"#Generate-static-files\" class=\"headerlink\" title=\"Generate static files\"></a>Generate static files</h3><figure class=\"highlight bash\"><table><tr><td class=\"gutter\"><pre><span class=\"line\">1</span><br></pre></td><td class=\"code\"><pre><span class=\"line\">$ hexo generate</span><br></pre></td></tr></table></figure>\n\n<p>More info: <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/docs/generating.html\">Generating</a></p>\n<h3 id=\"Deploy-to-remote-sites\"><a href=\"#Deploy-to-remote-sites\" class=\"headerlink\" title=\"Deploy to remote sites\"></a>Deploy to remote sites</h3><figure class=\"highlight bash\"><table><tr><td class=\"gutter\"><pre><span class=\"line\">1</span><br></pre></td><td class=\"code\"><pre><span class=\"line\">$ hexo deploy</span><br></pre></td></tr></table></figure>\n\n<p>More info: <a target=\"_blank\" rel=\"noopener\" href=\"https://hexo.io/docs/one-command-deployment.html\">Deployment</a></p>",
+      "raw_body": "",
+      "legacy": true
+    }
+  ],
+  "reviews": [
+    {
+      "slug": "anheqiao-north",
+      "no": "NO. 10",
+      "genre": "FOLK 12",
+      "title": "安和桥北",
+      "artist": "宋冬野",
+      "year": "2013",
+      "date": "2025-12-12",
+      "cover": "/images/reviews/anheqiao-north.svg",
+      "note_label": "评分说明 / 十六维资料暂评，尚未完成同版核听",
+      "kicker": "A LISTENING NOTE",
+      "article_title": "回家的路，从一扇车窗经过",
+      "excerpt": "宋冬野说，《安和桥》的第一句是在车上写下的。熟悉的村子先走一步，五环路从眼前横过，整张唱片因此有了切身的尺度。",
+      "dimensions": {
+        "旋律": "A",
+        "和声": "A-",
+        "节奏": "A",
+        "推进": "A",
+        "层次": "A",
+        "编曲": "A",
+        "配器": "A-",
+        "演奏": "A-",
+        "音色": "A",
+        "录音": "B+",
+        "混音": "B+",
+        "VOCAL": "A",
+        "词作": "A+",
+        "曲序": "A",
+        "美学": "A",
+        "影响": "S-"
+      },
+      "url": "/reviews/anheqiao-north/",
+      "html_body": "<p>宋冬野说，《安和桥》的第一句是在车上写下的。那次与朋友去凤凰岭，车子经过他长大的地方；从前的村子已成废墟，五环路从眼前横过。他曾在这里弹琴，心情不好便去吃奶奶做的饭。后来村子拆迁，奶奶被接到身边，家人仍然可以一起生活，原来的回家路却已失去去处。歌不是在离乡很远以后才发生的。他还在北京，熟悉的地方已经先走了。</p>\n<p>这使唱词里的五环路有了比地标更切身的尺度。对于经过的人，它可以是一段通向别处的道路；对于记得村子的人，它也遮住了曾经可以回去的生活。歌里的请求因而总要再来一次：再看，再讲，再听。事情已不能重新发生，只好请对方替自己留住一点声音。那些关于青春的感慨，最终落到一句等人回家的招呼上。城市怎样改变，不再只是地图上的事情，也关乎以后还有谁会这样叫你。</p>\n<p>把目光移回整张《安和桥北》，曲名里还有莉莉安、董小姐、关忆北，以及一位抱着盒子的姑娘。人物不必都被考证成现实中的某个人，名字却使这张唱片始终朝着具体的对象说话。《安和桥》再次提起抱着盒子的姑娘，与唱片开头的题目遥相照应；散在各处的相遇，到了这里，已有了被重新讲述的距离。</p>\n<p>最末一遍副歌里，夏天不再只是像青春那样无法回来，而是像“你”那样无法回来。从一个人人都懂的词，换成一个不能由别人随意顶替的位置，感伤也随之变得具体。我们不必把这个“你”固定成某一位亲人，仍能理解那句招呼为何值得一再想起：有人在家等过，回去便曾经是一件可以确信的事。</p>",
+      "raw_body": "宋冬野说，《安和桥》的第一句是在车上写下的。那次与朋友去凤凰岭，车子经过他长大的地方；从前的村子已成废墟，五环路从眼前横过。他曾在这里弹琴，心情不好便去吃奶奶做的饭。后来村子拆迁，奶奶被接到身边，家人仍然可以一起生活，原来的回家路却已失去去处。歌不是在离乡很远以后才发生的。他还在北京，熟悉的地方已经先走了。\n\n这使唱词里的五环路有了比地标更切身的尺度。对于经过的人，它可以是一段通向别处的道路；对于记得村子的人，它也遮住了曾经可以回去的生活。歌里的请求因而总要再来一次：再看，再讲，再听。事情已不能重新发生，只好请对方替自己留住一点声音。那些关于青春的感慨，最终落到一句等人回家的招呼上。城市怎样改变，不再只是地图上的事情，也关乎以后还有谁会这样叫你。\n\n把目光移回整张《安和桥北》，曲名里还有莉莉安、董小姐、关忆北，以及一位抱着盒子的姑娘。人物不必都被考证成现实中的某个人，名字却使这张唱片始终朝着具体的对象说话。《安和桥》再次提起抱着盒子的姑娘，与唱片开头的题目遥相照应；散在各处的相遇，到了这里，已有了被重新讲述的距离。\n\n最末一遍副歌里，夏天不再只是像青春那样无法回来，而是像“你”那样无法回来。从一个人人都懂的词，换成一个不能由别人随意顶替的位置，感伤也随之变得具体。我们不必把这个“你”固定成某一位亲人，仍能理解那句招呼为何值得一再想起：有人在家等过，回去便曾经是一件可以确信的事。"
+    }
+  ]
+}
