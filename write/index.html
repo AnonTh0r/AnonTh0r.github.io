@@ -135,6 +135,14 @@
           </div>
         </div>
         <div class="studio-field">
+          <label for="coverSearchInput">模糊搜索专辑封面（输入专辑名、歌名或歌手）</label>
+          <div class="cover-search-row">
+            <input id="coverSearchInput" type="text" placeholder="例如：安和桥北 / 宋冬野 / 莉莉安">
+            <button id="coverSearchBtn" class="studio-btn" type="button">搜索封面</button>
+          </div>
+          <div id="coverResults" class="cover-results" hidden></div>
+        </div>
+        <div class="studio-field">
           <label for="coverFile">或直接上传专辑封面到仓库（需填写上方 PAT）</label>
           <input id="coverFile" type="file" accept="image/*">
         </div>

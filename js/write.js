@@ -342,6 +342,101 @@
     reader.readAsDataURL(file);
   }
 
+  async function handleCoverSearch() {
+    const query = ($('coverSearchInput').value || `${$('revTitle').value} ${$('revArtist').value}`).trim();
+    const box = $('coverResults');
+    if (!query) {
+      setStatus('请先输入专辑名、歌曲名或歌手名再搜索封面。', true);
+      return;
+    }
+
+    setStatus(`正在搜索「${query}」的专辑封面...`);
+    box.hidden = false;
+    box.textContent = '搜索中...';
+
+    try {
+      const encoded = encodeURIComponent(query);
+      const [albumRes, songRes] = await Promise.all([
+        fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=album&limit=6`),
+        fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&limit=6`)
+      ]);
+      if (!albumRes.ok && !songRes.ok) throw new Error(`搜索请求失败 (${albumRes.status})`);
+      const [albumData, songData] = await Promise.all([
+        albumRes.ok ? albumRes.json() : { results: [] },
+        songRes.ok ? songRes.json() : { results: [] }
+      ]);
+      const merged = [...(albumData.results || []), ...(songData.results || [])];
+      const seen = new Set();
+      const items = [];
+
+      merged.forEach((item) => {
+        const album = item.collectionName || item.trackName;
+        const art = item.artworkUrl100;
+        if (!album || !art) return;
+        const key = `${item.collectionId || album}-${item.artistName || ''}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        items.push({
+          album,
+          artist: item.artistName || '',
+          year: item.releaseDate ? item.releaseDate.slice(0, 4) : '',
+          genre: item.primaryGenreName ? item.primaryGenreName.toUpperCase() : '',
+          cover: art.replace(/100x100bb\.(jpg|png)$/i, '600x600bb.$1')
+        });
+      });
+
+      if (!items.length) {
+        box.textContent = '未找到匹配的专辑封面，可以换个关键词或直接粘贴图片链接。';
+        setStatus('未找到匹配的专辑封面。');
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      items.slice(0, 8).forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cover-result-btn';
+        btn.title = `${item.album} - ${item.artist}`;
+
+        const img = document.createElement('img');
+        img.src = item.cover;
+        img.alt = item.album;
+        img.loading = 'lazy';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'cover-result-title';
+        titleEl.textContent = item.album;
+
+        const subEl = document.createElement('span');
+        subEl.className = 'cover-result-sub';
+        subEl.textContent = `${item.artist}${item.year ? ` · ${item.year}` : ''}`;
+
+        btn.appendChild(img);
+        btn.appendChild(titleEl);
+        btn.appendChild(subEl);
+
+        btn.addEventListener('click', () => {
+          $('revCover').value = item.cover;
+          if (!$('revTitle').value.trim()) $('revTitle').value = item.album;
+          if (!$('revArtist').value.trim() && item.artist) $('revArtist').value = item.artist;
+          if (!$('revYear').value.trim() && item.year) $('revYear').value = item.year;
+          if (!$('revGenre').value.trim() && item.genre) $('revGenre').value = item.genre;
+          updatePreview();
+          setStatus(`已选用封面：${item.album}（${item.artist}）`);
+        });
+
+        frag.appendChild(btn);
+      });
+
+      box.replaceChildren(frag);
+      setStatus(`找到 ${items.slice(0, 8).length} 个匹配结果，点击即可选用封面。`);
+    } catch (err) {
+      box.textContent = '';
+      box.hidden = true;
+      setStatus(`封面搜索失败：${err.message}`, true);
+    }
+  }
+
   function populateExistingSelect() {
     const select = $('loadExisting');
     if (!select) return;
@@ -425,6 +520,13 @@
     $('publishBtn').addEventListener('click', handlePublish);
     $('downloadBtn').addEventListener('click', handleDownload);
     $('coverFile').addEventListener('change', handleCoverUpload);
+    $('coverSearchBtn').addEventListener('click', handleCoverSearch);
+    $('coverSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleCoverSearch();
+      }
+    });
     $('loadExisting').addEventListener('change', (e) => loadSelectedEntry(e.target.value));
 
     document.querySelectorAll('#postForm input, #postForm textarea, #reviewForm input, #reviewForm textarea').forEach((el) => {
