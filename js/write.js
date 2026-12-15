@@ -342,6 +342,16 @@
     reader.readAsDataURL(file);
   }
 
+  async function fetchMusicBrainz(encoded) {
+    const url = `https://musicbrainz.org/ws/2/release-group/?query=${encoded}&fmt=json&limit=12`;
+    let res = await fetch(url, { headers: { Accept: 'application/json' } }).catch(() => null);
+    if (res && res.status === 503) {
+      await new Promise((r) => setTimeout(r, 700));
+      res = await fetch(url, { headers: { Accept: 'application/json' } }).catch(() => null);
+    }
+    return res && res.ok ? res.json() : { 'release-groups': [] };
+  }
+
   async function handleCoverSearch() {
     const query = ($('coverSearchInput').value || `${$('revTitle').value} ${$('revArtist').value}`).trim();
     const box = $('coverResults');
@@ -356,15 +366,14 @@
 
     try {
       const encoded = encodeURIComponent(query);
-      const [albumRes, songRes, mbRes] = await Promise.all([
+      const [albumRes, songRes, mbData] = await Promise.all([
         fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=album&limit=6`).catch(() => null),
         fetch(`https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&limit=6`).catch(() => null),
-        fetch(`https://musicbrainz.org/ws/2/release-group/?query=${encoded}&fmt=json&limit=8`).catch(() => null)
+        fetchMusicBrainz(encoded)
       ]);
-      const [albumData, songData, mbData] = await Promise.all([
+      const [albumData, songData] = await Promise.all([
         albumRes && albumRes.ok ? albumRes.json() : { results: [] },
-        songRes && songRes.ok ? songRes.json() : { results: [] },
-        mbRes && mbRes.ok ? mbRes.json() : { 'release-groups': [] }
+        songRes && songRes.ok ? songRes.json() : { results: [] }
       ]);
       const seen = new Set();
       const items = [];
